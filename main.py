@@ -1,12 +1,43 @@
 import random
-secret = random.randint(1, 10)
-print("devine un nombre entre 1 et 10, tu as 3 essais!")
-for essai in range(3) :
-    devine = int(input("ton nombre :"))
-    if devine == secret :
-        print("bravo! tu as gagne!")
-        break
-    elif devine < secret :
-        print("c'est plus grand !")
+
+
+def jouer():
+    secret = random.randint(1, 10)
+    essais_max = 3
+
+    print("\n=== JEU DE DEVINETTE ===")
+    print(f"Devine le nombre secret entre 1 et 10. Tu as {essais_max} essais !")
+
+    for essai in range(1, essais_max + 1):
+        while True:
+            try:
+                devine = int(input(f"\nEssai {essai}/{essais_max} - Ton nombre : "))
+                if 1 <= devine <= 10:
+                    break
+                else:
+                    print("Attention : choisis un nombre uniquement entre 1 et 10.")
+            except ValueError:
+                print("Erreur : merci d'entrer un nombre entier valide.")
+
+        if devine == secret:
+            print(f"Bravo ! Tu as gagné en {essai} essai(s) !")
+            break
+        elif devine < secret:
+            print("C'est plus grand !")
+        else:
+            print("C'est plus petit !")
     else:
-        print("c'est plus petit")    
+        print(f"\nDommage, tu as épuisé tes {essais_max} essais ! Le nombre était {secret}.")
+
+
+def demarrer():
+    while True:
+        jouer()
+        rejouer = input("\nVeux-tu rejouer ? (o/n) : ").strip().lower()
+        if rejouer != "o":
+            print("Merci d'avoir joué ! À bientôt.")
+            break
+
+
+if __name__ == "__main__":
+    demarrer()
